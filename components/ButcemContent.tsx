@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import ButcemHeader from "./ButcemHeader";
+import styles from "./ButcemGallery.module.css";
 import { useI18n } from "../lib/i18n";
 
 const APP_STORE_URL = "https://apps.apple.com";
@@ -16,6 +17,37 @@ const screenshots = [
   "currency",
   "settings",
 ];
+
+const darkScreenshots = [
+  { name: "home", tr: "Ana ekran", en: "Home" },
+  { name: "history", tr: "İşlem geçmişi", en: "Transaction history" },
+  { name: "reports", tr: "Raporlar", en: "Reports" },
+  { name: "settings", tr: "Ayarlar", en: "Settings" },
+] as const;
+
+const DARK_SCHEME = "(prefers-color-scheme: dark)";
+
+function resolveDarkGallery() {
+  const theme = document.documentElement.dataset.theme;
+  return theme === "dark" ||
+    (theme !== "light" && window.matchMedia(DARK_SCHEME).matches);
+}
+
+function subscribeToGalleryTheme(callback: () => void) {
+  const preference = window.matchMedia(DARK_SCHEME);
+  const themeAttribute = new MutationObserver(callback);
+  themeAttribute.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  preference.addEventListener("change", callback);
+  return () => {
+    themeAttribute.disconnect();
+    preference.removeEventListener("change", callback);
+  };
+}
+
+const defaultGalleryTheme = () => false;
 
 function CarouselButton({
   dir,
@@ -75,7 +107,12 @@ function DownloadButton({ alt }: { alt: string }) {
 }
 
 export default function ButcemContent() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const isDarkGallery = useSyncExternalStore(
+    subscribeToGalleryTheme,
+    resolveDarkGallery,
+    defaultGalleryTheme,
+  );
   const b = t.butcem;
 
   // Ekrana sığmadığında otomatik kayan carousel
@@ -89,10 +126,15 @@ export default function ButcemContent() {
     const check = () => {
       setCanScroll(el.scrollWidth > el.clientWidth + 8);
     };
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
+    el.scrollLeft = 0;
+    const resizeObserver = new ResizeObserver(check);
+    resizeObserver.observe(el);
+    const request = window.requestAnimationFrame(check);
+    return () => {
+      resizeObserver.disconnect();
+      window.cancelAnimationFrame(request);
+    };
+  }, [isDarkGallery]);
 
   useEffect(() => {
     const el = trackRef.current;
@@ -210,6 +252,8 @@ export default function ButcemContent() {
 
       {/* Screenshots — full width */}
       <section
+        className={styles.gallery}
+        data-gallery-theme={isDarkGallery ? "dark" : "light"}
         style={{
           width: "100%",
           padding: "16px 0 56px",
@@ -250,7 +294,24 @@ export default function ButcemContent() {
             touchAction: "pan-x pan-y",
           }}
         >
-          {screenshots.map((name) => (
+          {isDarkGallery ? darkScreenshots.map(({ name, tr, en }) => (
+            // eslint-disable-next-line @next/next/no-img-element -- compact static WebP
+            <img
+              key={`dark-${name}`}
+              src={`/apps/butcem/dark/${name}.webp`}
+              alt={`Bütçem — ${lang === "tr" ? tr : en}`}
+              width={660}
+              height={1365}
+              loading="lazy"
+              decoding="async"
+              style={{
+                flexShrink: 0,
+                width: 220,
+                height: "auto",
+                scrollSnapAlign: "center",
+              }}
+            />
+          )) : screenshots.map((name) => (
             // eslint-disable-next-line @next/next/no-img-element -- static 1x/2x srcset
             <img
               key={name}

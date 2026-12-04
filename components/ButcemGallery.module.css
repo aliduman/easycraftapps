@@ -1,0 +1,11 @@
+/* Hide the server-rendered light gallery during dark-theme hydration. */
+:global(html[data-theme="dark"]) .gallery[data-gallery-theme="light"],
+:global(html[data-theme="light"]) .gallery[data-gallery-theme="dark"] {
+  visibility: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(html:not([data-theme])) .gallery[data-gallery-theme="light"] {
+    visibility: hidden;
+  }
+}
