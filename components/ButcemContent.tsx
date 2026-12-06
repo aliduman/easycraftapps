@@ -9,22 +9,23 @@ import { useI18n } from "../lib/i18n";
 
 const APP_STORE_URL = "https://apps.apple.com";
 
-const lightScreenshots = [
-  { name: "home", tr: "Ana ekran", en: "Home", mockup: true },
-  { name: "history", tr: "İşlem geçmişi", en: "Transaction history", mockup: true },
-  { name: "transaction-detail", tr: "İşlem detayı", en: "Transaction detail", mockup: true },
-  { name: "reports", tr: "Raporlar", en: "Reports", mockup: true },
-  { name: "quick-add", tr: "Hızlı işlem ekle", en: "Quick add", mockup: false },
-  { name: "currency", tr: "Para birimi seçimi", en: "Choose a currency", mockup: false },
-  { name: "settings", tr: "Ayarlar", en: "Settings", mockup: true },
-] as const;
-
-const darkScreenshots = [
-  { name: "home", tr: "Ana ekran", en: "Home" },
-  { name: "history", tr: "İşlem geçmişi", en: "Transaction history" },
-  { name: "reports", tr: "Raporlar", en: "Reports" },
-  { name: "settings", tr: "Ayarlar", en: "Settings" },
-] as const;
+const galleryScreenshots = {
+  light: [
+    { name: "home", tr: "Ana ekran", en: "Home" },
+    { name: "history", tr: "İşlem geçmişi", en: "Transaction history" },
+    { name: "quick-add", tr: "Hızlı işlem ekle", en: "Quick add" },
+    { name: "reports", tr: "Raporlar", en: "Reports" },
+    { name: "shared-expenses", tr: "Ortak harcamalar", en: "Shared expenses" },
+    { name: "shared-expense-add", tr: "Ortak harcama ekle", en: "Add a shared expense" },
+  ],
+  dark: [
+    { name: "home", tr: "Ana ekran", en: "Home" },
+    { name: "history", tr: "İşlem geçmişi", en: "Transaction history" },
+    { name: "reports", tr: "Raporlar", en: "Reports" },
+    { name: "expense-split", tr: "Harcama paylaşımı", en: "Split an expense" },
+    { name: "settings", tr: "Ayarlar", en: "Settings" },
+  ],
+} as const;
 
 const DARK_SCHEME = "(prefers-color-scheme: dark)";
 
@@ -114,6 +115,7 @@ export default function ButcemContent() {
     resolveDarkGallery,
     defaultGalleryTheme,
   );
+  const galleryTheme = isDarkGallery ? "dark" : "light";
   const b = t.butcem;
 
   // Ekrana sığmadığında otomatik kayan carousel
@@ -254,7 +256,7 @@ export default function ButcemContent() {
       {/* Screenshots — full width */}
       <section
         className={styles.gallery}
-        data-gallery-theme={isDarkGallery ? "dark" : "light"}
+        data-gallery-theme={galleryTheme}
         style={{
           width: "100%",
           padding: "16px 0 56px",
@@ -295,36 +297,17 @@ export default function ButcemContent() {
             touchAction: "pan-x pan-y",
           }}
         >
-          {isDarkGallery ? darkScreenshots.map(({ name, tr, en }) => (
+          {galleryScreenshots[galleryTheme].map(({ name, tr, en }) => (
             // eslint-disable-next-line @next/next/no-img-element -- compact static WebP
             <img
-              key={`dark-${name}`}
-              src={`/apps/butcem/dark/${name}.webp`}
+              key={`${galleryTheme}-${name}`}
+              src={`/apps/butcem/gallery-20261206/${galleryTheme}/${name}.webp`}
               alt={`Bütçem — ${lang === "tr" ? tr : en}`}
               width={660}
               height={1365}
               loading="lazy"
               decoding="async"
               style={{
-                flexShrink: 0,
-                width: 220,
-                height: "auto",
-                scrollSnapAlign: "center",
-              }}
-            />
-          )) : lightScreenshots.map(({ name, tr, en, mockup }) => (
-            // eslint-disable-next-line @next/next/no-img-element -- compact WebP or static 1x/2x srcset
-            <img
-              key={name}
-              src={mockup ? `/apps/butcem/light/${name}.webp` : `/apps/butcem/${name}.png`}
-              srcSet={mockup ? undefined : `/apps/butcem/${name}.png 1x, /apps/butcem/${name}@2x.png 2x`}
-              alt={`Bütçem — ${lang === "tr" ? tr : en}`}
-              width={mockup ? 660 : 220}
-              height={mockup ? 1367 : 450}
-              loading="lazy"
-              decoding="async"
-              style={{
-                borderRadius: mockup ? 0 : 18,
                 flexShrink: 0,
                 width: 220,
                 height: "auto",
