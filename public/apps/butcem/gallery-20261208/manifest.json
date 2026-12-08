@@ -32,6 +32,16 @@
   {
     "device": "duo-closed",
     "lang": "tr",
+    "theme": "dark",
+    "name": "01-home",
+    "tr": "Ana ekran",
+    "en": "Home",
+    "width": 660,
+    "height": 922
+  },
+  {
+    "device": "duo-closed",
+    "lang": "tr",
     "theme": "light",
     "name": "01-home-v2",
     "tr": "Ana ekran",
@@ -186,6 +196,76 @@
     "name": "09-history-detail",
     "tr": "Geçmiş ve işlem detayı",
     "en": "History and transaction detail",
+    "width": 940,
+    "height": 674
+  },
+  {
+    "device": "duo-open",
+    "lang": "tr",
+    "theme": "dark",
+    "name": "01-home",
+    "tr": "Ana ekran",
+    "en": "Home",
+    "width": 940,
+    "height": 674
+  },
+  {
+    "device": "duo-open",
+    "lang": "tr",
+    "theme": "dark",
+    "name": "02-history",
+    "tr": "İşlem geçmişi",
+    "en": "Transaction history",
+    "width": 940,
+    "height": 674
+  },
+  {
+    "device": "duo-open",
+    "lang": "tr",
+    "theme": "dark",
+    "name": "03-reports",
+    "tr": "Raporlar",
+    "en": "Reports",
+    "width": 940,
+    "height": 674
+  },
+  {
+    "device": "duo-open",
+    "lang": "tr",
+    "theme": "dark",
+    "name": "04-settings",
+    "tr": "Ayarlar",
+    "en": "Settings",
+    "width": 940,
+    "height": 674
+  },
+  {
+    "device": "duo-open",
+    "lang": "tr",
+    "theme": "dark",
+    "name": "05-quick-add",
+    "tr": "Hızlı işlem",
+    "en": "Quick transaction",
+    "width": 940,
+    "height": 674
+  },
+  {
+    "device": "duo-open",
+    "lang": "tr",
+    "theme": "dark",
+    "name": "06-shared-expenses",
+    "tr": "Ortak harcamalar",
+    "en": "Shared expenses",
+    "width": 940,
+    "height": 674
+  },
+  {
+    "device": "duo-open",
+    "lang": "tr",
+    "theme": "dark",
+    "name": "07-split-expense",
+    "tr": "Harcama bölüş",
+    "en": "Split an expense",
     "width": 940,
     "height": 674
   },
