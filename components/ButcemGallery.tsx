@@ -136,7 +136,7 @@ export default function ButcemGallery() {
       <div className={styles.galleryHeader}>
         <h2 id="butcem-gallery-title">{tr ? "Bütçem ekranları" : "Explore Bütçem"}</h2>
         {isUpdated && (
-          <p>{tr ? "Ekranlar sitenin diline ve temasına göre gösterilir." : "Screenshots follow the site’s language and appearance."}</p>
+          <p>{tr ? "Sitenin diline ve temasına uygun ekranları görmek için cihazı seç. Büyütmek için görsele dokun." : "Choose a device to see screenshots in the site’s language and theme. Tap a screenshot to enlarge it."}</p>
         )}
         {isUpdated && (
           <div className={styles.controls}>
@@ -229,6 +229,9 @@ type GalleryImage = { path: string; label: string; width: number; height: number
 function GalleryTrack({ images, device, labelLanguage, tr }: { images: GalleryImage[]; device: Device; labelLanguage: Language; tr: boolean }) {
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef<{ startX: number; startLeft: number } | null>(null);
+  const didDrag = useRef(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const [activeImage, setActiveImage] = useState<number | null>(null);
   const [controls, setControls] = useState({ previous: false, next: false });
 
   useEffect(() => {
@@ -264,13 +267,26 @@ function GalleryTrack({ images, device, labelLanguage, tr }: { images: GalleryIm
 
   const endDrag = () => { drag.current = null; };
   const startDrag = (event: MouseEvent<HTMLDivElement>) => {
-    if (event.button !== 0 || !track.current || !(controls.previous || controls.next)) return;
+    if (event.button !== 0) return;
+    didDrag.current = false;
+    if (!track.current || !(controls.previous || controls.next)) return;
     drag.current = { startX: event.clientX, startLeft: track.current.scrollLeft };
   };
   const moveDrag = (event: MouseEvent<HTMLDivElement>) => {
     if (!drag.current || !track.current) return;
     if (event.buttons !== 1) { endDrag(); return; }
-    track.current.scrollLeft = drag.current.startLeft - (event.clientX - drag.current.startX);
+    const offset = event.clientX - drag.current.startX;
+    if (Math.abs(offset) >= 6) didDrag.current = true;
+    if (didDrag.current) track.current.scrollLeft = drag.current.startLeft - offset;
+  };
+  const openImage = (event: MouseEvent<HTMLButtonElement>, index: number) => {
+    if (event.detail !== 0 && didDrag.current) return;
+    trigger.current = event.currentTarget;
+    setActiveImage(index);
+  };
+  const closeImage = () => {
+    setActiveImage(null);
+    trigger.current?.focus({ preventScroll: true });
   };
 
   return (
@@ -289,10 +305,23 @@ function GalleryTrack({ images, device, labelLanguage, tr }: { images: GalleryIm
         onMouseLeave={endDrag}
         onDragStart={event => event.preventDefault()}
       >
-        {images.map(({ path, label, width, height }) => (
+        {images.map(({ path, label, width, height }, index) => (
           <figure className={styles.card} key={path} lang={labelLanguage}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files, publicly cached */}
-            <img src={path} alt={`Bütçem — ${label}`} width={width} height={height} loading="lazy" decoding="async" draggable={false} />
+            <button
+              type="button"
+              className={styles.imageButton}
+              aria-haspopup="dialog"
+              aria-label={tr ? `Görseli büyüt: ${label}` : `Enlarge screenshot: ${label}`}
+              onClick={event => openImage(event, index)}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files, publicly cached */}
+              <img src={path} alt={`Bütçem — ${label}`} width={width} height={height} loading="lazy" decoding="async" draggable={false} />
+              <span className={styles.enlargeIcon} aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M14 5h5v5m0-5-5 5M10 19H5v-5m0 5 5-5" />
+                </svg>
+              </span>
+            </button>
             <figcaption>{label}</figcaption>
           </figure>
         ))}
@@ -321,6 +350,105 @@ function GalleryTrack({ images, device, labelLanguage, tr }: { images: GalleryIm
           })}
         </div>
       )}
+      {activeImage !== null && (
+        <GalleryLightbox
+          image={images[activeImage]}
+          index={activeImage}
+          count={images.length}
+          tr={tr}
+          onClose={closeImage}
+          onStep={direction => setActiveImage(current => current === null ? null : (current + direction + images.length) % images.length)}
+        />
+      )}
     </div>
+  );
+}
+
+function GalleryLightbox({ image, index, count, tr, onClose, onStep }: {
+  image: GalleryImage;
+  index: number;
+  count: number;
+  tr: boolean;
+  onClose: () => void;
+  onStep: (direction: -1 | 1) => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const backdropPointer = useRef(false);
+
+  useEffect(() => {
+    const el = dialog.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const overflow = root.style.overflow;
+    el.showModal();
+    root.style.overflow = "hidden";
+    closeButton.current?.focus();
+    return () => {
+      if (el.open) el.close();
+      root.style.overflow = overflow;
+    };
+  }, []);
+
+  return (
+    <dialog
+      ref={dialog}
+      className={styles.lightbox}
+      aria-labelledby="butcem-lightbox-title"
+      onClose={event => {
+        if (!event.currentTarget.open) onClose();
+      }}
+      onCancel={event => {
+        event.preventDefault();
+        event.currentTarget.close();
+      }}
+      onPointerDown={event => { backdropPointer.current = event.target === event.currentTarget; }}
+      onClick={event => {
+        if (event.target === event.currentTarget && backdropPointer.current) event.currentTarget.close();
+        backdropPointer.current = false;
+      }}
+      onKeyDown={event => {
+        if (count < 2 || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+        event.preventDefault();
+        onStep(event.key === "ArrowLeft" ? -1 : 1);
+      }}
+    >
+      <div className={styles.lightboxContent}>
+        <header className={styles.lightboxHeader}>
+          <h3 id="butcem-lightbox-title" aria-live="polite">{image.label}</h3>
+          <button
+            ref={closeButton}
+            type="button"
+            className={styles.lightboxControl}
+            aria-label={tr ? "Görseli kapat" : "Close screenshot"}
+            onClick={() => dialog.current?.close()}
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </header>
+        {/* eslint-disable-next-line @next/next/no-img-element -- reuse the gallery’s pre-sized static WebP */}
+        <img className={styles.lightboxImage} src={image.path} alt={`Bütçem — ${image.label}`} width={image.width} height={image.height} draggable={false} />
+        {count > 1 && (
+          <div className={styles.lightboxFooter}>
+            {([-1, 1] as const).map(direction => (
+              <button
+                key={direction}
+                type="button"
+                className={styles.lightboxControl}
+                aria-label={direction === -1 ? (tr ? "Önceki görsel" : "Previous image") : (tr ? "Sonraki görsel" : "Next image")}
+                onClick={() => onStep(direction)}
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d={direction === -1 ? "m14 5-7 7 7 7" : "m10 5 7 7-7 7"} />
+                </svg>
+              </button>
+            ))}
+            <span className={styles.lightboxCount} aria-hidden="true">{index + 1} / {count}</span>
+          </div>
+        )}
+      </div>
+    </dialog>
   );
 }
