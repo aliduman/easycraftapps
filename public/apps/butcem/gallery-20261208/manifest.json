@@ -392,6 +392,16 @@
   {
     "device": "pro-max",
     "lang": "en",
+    "theme": "dark",
+    "name": "06-shared-expenses",
+    "tr": "Ortak harcamalar",
+    "en": "Shared expenses",
+    "width": 660,
+    "height": 1368
+  },
+  {
+    "device": "pro-max",
+    "lang": "en",
     "theme": "light",
     "name": "01-home",
     "tr": "Ana ekran",
@@ -436,6 +446,16 @@
     "name": "05-quick-add",
     "tr": "Hızlı işlem",
     "en": "Quick transaction",
+    "width": 660,
+    "height": 1368
+  },
+  {
+    "device": "pro-max",
+    "lang": "en",
+    "theme": "light",
+    "name": "06-shared-expenses",
+    "tr": "Ortak harcamalar",
+    "en": "Shared expenses",
     "width": 660,
     "height": 1368
   },
