@@ -101,6 +101,46 @@
   },
   {
     "device": "duo-closed",
+    "lang": "en",
+    "theme": "light",
+    "name": "04-settings",
+    "tr": "Ayarlar",
+    "en": "Settings",
+    "width": 660,
+    "height": 922
+  },
+  {
+    "device": "duo-closed",
+    "lang": "en",
+    "theme": "light",
+    "name": "05-quick-add",
+    "tr": "Hızlı işlem",
+    "en": "Quick transaction",
+    "width": 660,
+    "height": 922
+  },
+  {
+    "device": "duo-closed",
+    "lang": "en",
+    "theme": "light",
+    "name": "06-shared-expenses",
+    "tr": "Ortak harcamalar",
+    "en": "Shared expenses",
+    "width": 660,
+    "height": 922
+  },
+  {
+    "device": "duo-closed",
+    "lang": "en",
+    "theme": "light",
+    "name": "07-split-expense",
+    "tr": "Harcama bölüş",
+    "en": "Split an expense",
+    "width": 660,
+    "height": 922
+  },
+  {
+    "device": "duo-closed",
     "lang": "tr",
     "theme": "dark",
     "name": "01-home",
