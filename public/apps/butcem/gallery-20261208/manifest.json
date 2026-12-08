@@ -302,26 +302,6 @@
   {
     "device": "pro-max",
     "lang": "tr",
-    "theme": "dark",
-    "name": "06-shared-expenses-alt",
-    "tr": "Ortak harcamalar (alternatif)",
-    "en": "Shared expenses (alternate)",
-    "width": 660,
-    "height": 1368
-  },
-  {
-    "device": "pro-max",
-    "lang": "tr",
-    "theme": "dark",
-    "name": "07-split-expense-alt",
-    "tr": "Harcama bölüş (alternatif)",
-    "en": "Split an expense (alternate)",
-    "width": 660,
-    "height": 1368
-  },
-  {
-    "device": "pro-max",
-    "lang": "tr",
     "theme": "light",
     "name": "01-home",
     "tr": "Ana ekran",
@@ -386,26 +366,6 @@
     "name": "07-split-expense",
     "tr": "Harcama bölüş",
     "en": "Split an expense",
-    "width": 660,
-    "height": 1368
-  },
-  {
-    "device": "pro-max",
-    "lang": "tr",
-    "theme": "light",
-    "name": "06-shared-expenses-alt",
-    "tr": "Ortak harcamalar (alternatif)",
-    "en": "Shared expenses (alternate)",
-    "width": 660,
-    "height": 1368
-  },
-  {
-    "device": "pro-max",
-    "lang": "tr",
-    "theme": "light",
-    "name": "07-split-expense-alt",
-    "tr": "Harcama bölüş (alternatif)",
-    "en": "Split an expense (alternate)",
     "width": 660,
     "height": 1368
   }

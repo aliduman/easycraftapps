@@ -4,12 +4,9 @@ import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, 
 import {
   GALLERY_BASE,
   galleryImagePath,
-  languages,
   parseGalleryEntries,
-  themes,
   type Device,
   type GalleryEntry,
-  type GalleryTheme,
   type Language,
 } from "../lib/butcem-gallery";
 import { useI18n } from "../lib/i18n";
@@ -73,16 +70,14 @@ export default function ButcemGallery() {
   const [manifest, setManifest] = useState<GalleryEntry[]>([]);
   const [tab, setTab] = useState<DeviceTab>("pro-max");
   const [duoState, setDuoState] = useState<DuoState | null>(null);
-  const [langOverride, setLangOverride] = useState<Language | null>(null);
-  const [themeOverride, setThemeOverride] = useState<GalleryTheme | null>(null);
-  const galleryLang = langOverride ?? pageLanguage;
-  const galleryTheme = themeOverride ?? (siteIsDark ? "dark" : "light");
+  const galleryLang = pageLanguage;
+  const galleryTheme = siteIsDark ? "dark" : "light";
   const isUpdated = manifest.length > 0;
   const galleryPanel = `butcem-gallery-panel-${tab}`;
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`${GALLERY_BASE}/manifest.json`, { signal: controller.signal })
+    fetch(`${GALLERY_BASE}/manifest.json`, { cache: "no-cache", signal: controller.signal })
       .then(response => response.ok ? response.json() : [])
       .then(data => setManifest(parseGalleryEntries(data)))
       .catch(() => { /* On production rollbacks or offline, retain the current gallery. */ });
@@ -95,9 +90,11 @@ export default function ButcemGallery() {
   const modes = (["duo-open", "duo-closed"] as const).filter(
     device => manifest.some(entry => entry.device === device),
   );
-  const selectedDuo: DuoState =
-    duoState ?? modes.find(mode => filteredEntries.some(entry => entry.device === mode)) ?? modes[0] ?? "duo-open";
-  const device = tab === "duo" ? selectedDuo : "pro-max";
+  const availableModes = modes.filter(mode => filteredEntries.some(entry => entry.device === mode));
+  const selectedDuo: DuoState | null = duoState && availableModes.includes(duoState)
+    ? duoState
+    : availableModes[0] ?? null;
+  const device = tab === "duo" ? selectedDuo ?? "duo-open" : "pro-max";
   const entries = filteredEntries.filter(entry => entry.device === device);
   const images = isUpdated
     ? entries.map(entry => ({ path: galleryImagePath(entry), label: entry[galleryLang], width: entry.width, height: entry.height }))
@@ -135,11 +132,12 @@ export default function ButcemGallery() {
       aria-labelledby="butcem-gallery-title"
       className={styles.gallery}
       data-gallery-theme={galleryTheme}
-      data-follow-site={themeOverride === null}
     >
       <div className={styles.galleryHeader}>
         <h2 id="butcem-gallery-title">{tr ? "Bütçem ekranları" : "Explore Bütçem"}</h2>
-        {isUpdated && <p>{tr ? "Cihaz, ekran dili ve görünümü seç." : "Choose a device, screen language, and appearance."}</p>}
+        {isUpdated && (
+          <p>{tr ? "Ekranlar sitenin diline ve temasına göre gösterilir." : "Screenshots follow the site’s language and appearance."}</p>
+        )}
         {isUpdated && (
           <div className={styles.controls}>
             <div className={styles.deviceTabs} role="tablist" aria-label={tr ? "Cihaz" : "Device"}>
@@ -161,48 +159,31 @@ export default function ButcemGallery() {
                 </button>
               ))}
             </div>
-            <div className={styles.secondaryControls}>
-              <div className={styles.segment} role="group" aria-label={tr ? "Ekran dili" : "Screen language"}>
-                {languages.map(locale => (
-                  <button
-                    key={locale}
-                    className={styles.option}
-                    type="button"
-                    lang={locale}
-                    aria-pressed={galleryLang === locale}
-                    onClick={() => { setLangOverride(locale); setDuoState(null); }}
-                  >
-                    {locale === "tr" ? "Türkçe" : "English"}
-                  </button>
-                ))}
-              </div>
-              <div className={styles.segment} role="group" aria-label={tr ? "Görünüm" : "Appearance"}>
-                {themes.map(theme => (
-                  <button
-                    key={theme}
-                    className={styles.option}
-                    type="button"
-                    aria-pressed={galleryTheme === theme}
-                    onClick={() => { setThemeOverride(theme); setDuoState(null); }}
-                  >
-                    {theme === "light" ? (tr ? "Açık mod" : "Light mode") : (tr ? "Koyu mod" : "Dark mode")}
-                  </button>
-                ))}
-              </div>
-            </div>
-            {tab === "duo" && modes.length > 1 && (
+            {tab === "duo" && modes.length > 0 && (
               <div className={styles.segment} role="group" aria-label={tr ? "Duo ekranı" : "Duo screen"}>
-                {modes.map(mode => (
-                  <button
-                    key={mode}
-                    className={styles.option}
-                    type="button"
-                    aria-pressed={selectedDuo === mode}
-                    onClick={() => setDuoState(mode)}
-                  >
-                    {mode === "duo-open" ? (tr ? "İç ekran (açık)" : "Inner screen (open)") : (tr ? "Dış ekran (kapalı)" : "Cover screen (closed)")}
-                  </button>
-                ))}
+                {modes.map(mode => {
+                  const available = availableModes.includes(mode);
+                  const label = mode === "duo-open"
+                    ? (tr ? "İç ekran (açık)" : "Inner screen (open)")
+                    : (tr ? "Dış ekran (kapalı)" : "Cover screen (closed)");
+                  return (
+                    <button
+                      key={mode}
+                      className={styles.option}
+                      type="button"
+                      disabled={!available}
+                      aria-pressed={selectedDuo === mode}
+                      onClick={() => setDuoState(mode)}
+                    >
+                      {label}
+                      {!available && (
+                        <span className={styles.unavailableLabel}>
+                          {tr ? "Görsel yok" : "No images"}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -234,8 +215,8 @@ export default function ButcemGallery() {
         ) : (
           <p className={styles.empty} role="status">
             {tr
-              ? "Bu cihaz, dil ve tema için henüz ekran görüntüsü yok. Başka bir dil veya görünüm seçebilirsin."
-              : "No screenshots yet for this device, language, and appearance. Try a different language or appearance."}
+              ? "Sitenin şu anki dili ve teması için bu cihazın ekran görüntüsü yok. Üst menüden dili veya temayı değiştirerek diğer görselleri görebilirsin."
+              : "No screenshots for this device in the current site language and appearance. Change the site language or appearance in the header to see other screenshots."}
           </p>
         )}
       </div>

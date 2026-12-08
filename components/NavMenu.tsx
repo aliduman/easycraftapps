@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import HeaderControls from "./HeaderControls";
 
 type NavLink = { href: string; label: string };
@@ -40,6 +41,8 @@ export default function NavMenu({ links }: { links: NavLink[] }) {
             justifyContent: "center",
             border: "1px solid var(--border)",
             borderRadius: 9,
+            position: "relative",
+            zIndex: 71,
             background: "transparent",
             color: "var(--fg)",
             cursor: "pointer",
@@ -74,18 +77,24 @@ export default function NavMenu({ links }: { links: NavLink[] }) {
 
         {open && (
           <>
-            {/* Ekranın kalanını blur'layan overlay */}
-            <div
-              onClick={close}
-              style={{
-                position: "fixed",
-                inset: 0,
-                zIndex: 60,
-                background: "color-mix(in srgb, var(--bg) 30%, transparent)",
-                WebkitBackdropFilter: "blur(6px)",
-                backdropFilter: "blur(6px)",
-              }}
-            />
+            {/* Keep fixed positioning independent of the sticky header’s backdrop-filter. */}
+            {createPortal(
+              <div
+                className="nav-mobile"
+                aria-hidden="true"
+                onClick={close}
+                style={{
+                  position: "fixed",
+                  inset: 0,
+                  zIndex: 49,
+                  background: "color-mix(in srgb, var(--bg) 30%, transparent)",
+                  WebkitBackdropFilter: "blur(6px)",
+                  backdropFilter: "blur(6px)",
+                }}
+              />,
+              document.body,
+            )}
+
             {/* Dropdown panel */}
             <div
               style={{

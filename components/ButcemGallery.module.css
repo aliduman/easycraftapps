@@ -1,11 +1,11 @@
-/* Omit only the mismatched initial server render, not a manually picked theme. */
-:global(html[data-theme="dark"]) .gallery[data-follow-site="true"][data-gallery-theme="light"],
-:global(html[data-theme="light"]) .gallery[data-follow-site="true"][data-gallery-theme="dark"] {
+/* Keep the mismatched server-rendered gallery hidden until the site theme resolves. */
+:global(html[data-theme="dark"]) .gallery[data-gallery-theme="light"],
+:global(html[data-theme="light"]) .gallery[data-gallery-theme="dark"] {
   visibility: hidden;
 }
 
 @media (prefers-color-scheme: dark) {
-  :global(html:not([data-theme])) .gallery[data-follow-site="true"][data-gallery-theme="light"] {
+  :global(html:not([data-theme])) .gallery[data-gallery-theme="light"] {
     visibility: hidden;
   }
 }
@@ -51,8 +51,7 @@
 }
 
 .deviceTabs,
-.segment,
-.secondaryControls {
+.segment {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -66,10 +65,6 @@
   border-radius: 14px;
   background: var(--card-bg);
   max-width: 100%;
-}
-
-.secondaryControls {
-  gap: 8px 10px;
 }
 
 .option,
@@ -199,7 +194,21 @@
 .option:disabled,
 .arrow:disabled {
   cursor: default;
+}
+
+.arrow:disabled {
   opacity: .4;
+}
+
+.option:disabled,
+.unavailableLabel {
+  color: var(--fg-secondary);
+}
+
+.unavailableLabel {
+  display: block;
+  font-size: 11px;
+  margin-top: 1px;
 }
 
 .empty {
