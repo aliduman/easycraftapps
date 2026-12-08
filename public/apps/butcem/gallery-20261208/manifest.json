@@ -402,6 +402,16 @@
   {
     "device": "pro-max",
     "lang": "en",
+    "theme": "dark",
+    "name": "07-split-expense",
+    "tr": "Harcama bölüş",
+    "en": "Split an expense",
+    "width": 660,
+    "height": 1368
+  },
+  {
+    "device": "pro-max",
+    "lang": "en",
     "theme": "light",
     "name": "01-home",
     "tr": "Ana ekran",
@@ -456,6 +466,16 @@
     "name": "06-shared-expenses",
     "tr": "Ortak harcamalar",
     "en": "Shared expenses",
+    "width": 660,
+    "height": 1368
+  },
+  {
+    "device": "pro-max",
+    "lang": "en",
+    "theme": "light",
+    "name": "07-split-expense",
+    "tr": "Harcama bölüş",
+    "en": "Split an expense",
     "width": 660,
     "height": 1368
   },
