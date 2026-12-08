@@ -2,102 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import ButcemHeader from "./ButcemHeader";
-import styles from "./ButcemGallery.module.css";
+import ButcemGallery from "./ButcemGallery";
 import { useI18n } from "../lib/i18n";
 
 const APP_STORE_URL = "https://apps.apple.com";
-
-const galleryScreenshots = {
-  light: [
-    { name: "home", tr: "Ana ekran", en: "Home" },
-    { name: "history", tr: "İşlem geçmişi", en: "Transaction history" },
-    { name: "quick-add", tr: "Hızlı işlem ekle", en: "Quick add" },
-    { name: "reports", tr: "Raporlar", en: "Reports" },
-    { name: "shared-expenses", tr: "Ortak harcamalar", en: "Shared expenses" },
-    { name: "shared-expense-add", tr: "Ortak harcama ekle", en: "Add a shared expense" },
-  ],
-  dark: [
-    { name: "home", tr: "Ana ekran", en: "Home" },
-    { name: "history", tr: "İşlem geçmişi", en: "Transaction history" },
-    { name: "reports", tr: "Raporlar", en: "Reports" },
-    { name: "expense-split", tr: "Harcama paylaşımı", en: "Split an expense" },
-    { name: "settings", tr: "Ayarlar", en: "Settings" },
-  ],
-} as const;
-
-const DARK_SCHEME = "(prefers-color-scheme: dark)";
-
-function resolveDarkGallery() {
-  const theme = document.documentElement.dataset.theme;
-  return theme === "dark" ||
-    (theme !== "light" && window.matchMedia(DARK_SCHEME).matches);
-}
-
-function subscribeToGalleryTheme(callback: () => void) {
-  const preference = window.matchMedia(DARK_SCHEME);
-  const themeAttribute = new MutationObserver(callback);
-  themeAttribute.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["data-theme"],
-  });
-  preference.addEventListener("change", callback);
-  return () => {
-    themeAttribute.disconnect();
-    preference.removeEventListener("change", callback);
-  };
-}
-
-const defaultGalleryTheme = () => false;
-
-function CarouselButton({
-  dir,
-  onClick,
-}: {
-  dir: -1 | 1;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      aria-label={dir === -1 ? "Previous" : "Next"}
-      style={{
-        position: "absolute",
-        top: "50%",
-        transform: "translateY(-50%)",
-        [dir === -1 ? "left" : "right"]: 12,
-        zIndex: 10,
-        width: 38,
-        height: 38,
-        borderRadius: "50%",
-        border: "1px solid var(--border)",
-        background: "color-mix(in srgb, var(--bg) 85%, transparent)",
-        WebkitBackdropFilter: "blur(8px)",
-        backdropFilter: "blur(8px)",
-        color: "var(--fg)",
-        cursor: "pointer",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-      }}
-    >
-      <svg
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        style={{ transform: dir === -1 ? "rotate(180deg)" : undefined }}
-      >
-        <path d="M9 18l6-6-6-6" />
-      </svg>
-    </button>
-  );
-}
 
 function DownloadButton({ alt }: { alt: string }) {
   return (
@@ -109,83 +18,8 @@ function DownloadButton({ alt }: { alt: string }) {
 }
 
 export default function ButcemContent() {
-  const { t, lang } = useI18n();
-  const isDarkGallery = useSyncExternalStore(
-    subscribeToGalleryTheme,
-    resolveDarkGallery,
-    defaultGalleryTheme,
-  );
-  const galleryTheme = isDarkGallery ? "dark" : "light";
+  const { t } = useI18n();
   const b = t.butcem;
-
-  // Ekrana sığmadığında otomatik kayan carousel
-  const trackRef = useRef<HTMLDivElement>(null);
-  const pausedRef = useRef(false);
-  const [canScroll, setCanScroll] = useState(false);
-
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    const check = () => {
-      setCanScroll(el.scrollWidth > el.clientWidth + 8);
-    };
-    el.scrollLeft = 0;
-    const resizeObserver = new ResizeObserver(check);
-    resizeObserver.observe(el);
-    const request = window.requestAnimationFrame(check);
-    return () => {
-      resizeObserver.disconnect();
-      window.cancelAnimationFrame(request);
-    };
-  }, [isDarkGallery]);
-
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    const id = setInterval(() => {
-      if (pausedRef.current) return;
-      if (el.scrollWidth <= el.clientWidth + 8) return; // sığıyorsa kaydırma
-      const step = 236; // görsel genişliği + boşluk
-      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
-      el.scrollTo({
-        left: atEnd ? 0 : el.scrollLeft + step,
-        behavior: "smooth",
-      });
-    }, 3000);
-    return () => clearInterval(id);
-  }, []);
-
-  const pause = () => {
-    pausedRef.current = true;
-  };
-  const resume = () => {
-    pausedRef.current = false;
-  };
-
-  const scrollByStep = (dir: -1 | 1) => {
-    trackRef.current?.scrollBy({ left: dir * 236, behavior: "smooth" });
-  };
-
-  // Masaüstünde fareyle sürükleyerek kaydırma (mobilde native touch scroll çalışır)
-  const dragRef = useRef<{ startX: number; startLeft: number } | null>(null);
-
-  const onDragStart = (e: React.MouseEvent<HTMLDivElement>) => {
-    const el = trackRef.current;
-    if (!el) return;
-    dragRef.current = { startX: e.pageX, startLeft: el.scrollLeft };
-    pause();
-  };
-
-  const onDragMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const el = trackRef.current;
-    if (!el || !dragRef.current) return;
-    e.preventDefault();
-    el.scrollLeft = dragRef.current.startLeft - (e.pageX - dragRef.current.startX);
-  };
-
-  const onDragEnd = () => {
-    dragRef.current = null;
-  };
 
   const features = [
     { title: b.f1Title, text: b.f1Text },
@@ -253,70 +87,7 @@ export default function ButcemContent() {
         <DownloadButton alt={b.download} />
       </section>
 
-      {/* Screenshots — full width */}
-      <section
-        className={styles.gallery}
-        data-gallery-theme={galleryTheme}
-        style={{
-          width: "100%",
-          padding: "16px 0 56px",
-          position: "relative",
-        }}
-      >
-        {canScroll && (
-          <>
-            <CarouselButton dir={-1} onClick={() => scrollByStep(-1)} />
-            <CarouselButton dir={1} onClick={() => scrollByStep(1)} />
-          </>
-        )}
-        <div
-          ref={trackRef}
-          onMouseEnter={pause}
-          onMouseLeave={() => {
-            onDragEnd();
-            resume();
-          }}
-          onTouchStart={pause}
-          onTouchEnd={resume}
-          onPointerDown={pause}
-          onPointerUp={resume}
-          onMouseDown={onDragStart}
-          onMouseMove={onDragMove}
-          onMouseUp={onDragEnd}
-          onDragStart={(e) => e.preventDefault()}
-          style={{
-            display: "flex",
-            gap: 16,
-            overflowX: "auto",
-            padding: "0 24px 8px",
-            WebkitOverflowScrolling: "touch",
-            justifyContent: "safe center",
-            scrollSnapType: "x proximity",
-            cursor: canScroll ? "grab" : "default",
-            userSelect: "none",
-            touchAction: "pan-x pan-y",
-          }}
-        >
-          {galleryScreenshots[galleryTheme].map(({ name, tr, en }) => (
-            // eslint-disable-next-line @next/next/no-img-element -- compact static WebP
-            <img
-              key={`${galleryTheme}-${name}`}
-              src={`/apps/butcem/gallery-20261206/${galleryTheme}/${name}.webp`}
-              alt={`Bütçem — ${lang === "tr" ? tr : en}`}
-              width={660}
-              height={1365}
-              loading="lazy"
-              decoding="async"
-              style={{
-                flexShrink: 0,
-                width: 220,
-                height: "auto",
-                scrollSnapAlign: "center",
-              }}
-            />
-          ))}
-        </div>
-      </section>
+      <ButcemGallery />
 
       {/* Features */}
       <section
