@@ -316,11 +316,6 @@ function GalleryTrack({ images, device, labelLanguage, tr }: { images: GalleryIm
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files, publicly cached */}
               <img src={path} alt={`Bütçem — ${label}`} width={width} height={height} loading="lazy" decoding="async" draggable={false} />
-              <span className={styles.enlargeIcon} aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M14 5h5v5m0-5-5 5M10 19H5v-5m0 5 5-5" />
-                </svg>
-              </span>
             </button>
             <figcaption>{label}</figcaption>
           </figure>
