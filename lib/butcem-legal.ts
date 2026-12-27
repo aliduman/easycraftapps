@@ -36,12 +36,13 @@ export const butcemLegal = {
           ]
         },
         {
-          "title": "Fiş tarama ve yapay zekâ ile fiş analizi",
+          "title": "Fiş tarama, sesle ekleme ve yapay zekâ analizi",
           "paragraphs": [
             "Fiş tarama için kamera veya seçtiğiniz fotoğraf kullanılır. Fiş görüntüsü Apple Vision ile cihazınızda okunur, yalnızca bellekte işlenir; saklanmaz ve hiçbir yere gönderilmez. Okunan toplam, tarih, işyeri ve kategori Hızlı Ekle formuna doldurulur; işlem siz kontrol edip kaydetmeden eklenmez.",
             "Cihaz kurallarla toplamdan emin olamazsa ve cihazınız destekliyorsa, Apple Intelligence (Foundation Models) yalnızca cihaz üzerinde fişteki aday tutarlardan birini seçer; bu adımda veri cihazdan çıkmaz.",
             "Bulut ile fiş analizi yalnızca Premium abonelerde, varsayılan olarak kapalı ve ancak açık onayınızla çalışır; onayı Ayarlar > Fiş Tarama bölümünden istediğiniz zaman geri alabilirsiniz. Bu durumda fiş fotoğrafı değil, yalnızca fişin okunan metni ve aday tutarlar EasyCraft Apps’in Cloudflare üzerindeki sunucusuna, oradan da OpenAI’ye (ABD) gönderilir. Kart, vergi, kimlik ve telefon numarası gibi altı haneden uzun sayılar gönderilmeden önce cihazda gizlenir. Aboneliği doğrulamak için Apple’ın imzaladığı abonelik işlem bilgisi de gönderilir ve kötüye kullanımı önlemek için kısa süreli istek sayacı tutulur.",
             "Sunucumuz fiş içeriğini saklamaz ve kaydetmez. OpenAI, API ile gelen verileri model eğitiminde kullanmaz; istekleri kötüye kullanımın izlenmesi amacıyla en fazla 30 gün saklayabilir ve isteklerde yanıt saklama (store) kapalıdır. Yapay zekâ yalnızca fişteki tutarlardan birini seçebilir; sonuç form olarak size gösterilir ve onayınız olmadan kaydedilmez.",
+            "Sesle ekleme yalnızca Premium abonelerde ve aynı açık onayla çalışır. Konuşmanız Apple’ın konuşma tanıma servisiyle yazıya çevrilir; destekleyen cihazlarda bu işlem cihaz üzerinde yapılır, desteklemeyen cihazlarda ses Apple’a gönderilebilir ve Apple’ın gizlilik politikasına tabidir. Ses kaydı Bütçem tarafından saklanmaz ve bizim sunucumuza veya OpenAI’ye gönderilmez. Yazıya çevrilen metin (uzun sayılar gizlenerek), kategori ve hesap adlarınız ile bugünün tarihi aynı sunucu üzerinden OpenAI’ye gönderilir; yapay zekâ tutarı, türü, kategoriyi, hesabı, tarihi ve başlığı belirler ve işlem doğrudan kaydedilir. Kaydın ardından gösterilen Geri Al seçeneğiyle veya Geçmiş ekranından işlemi silebilirsiniz.",
             "Bu aktarım yurt dışına veri aktarımı niteliğindedir ve uygulanabilir KVKK ile GDPR hükümleri kapsamında açık rızanıza dayanır. Rıza vermemek veya geri almak, fiş taramanın cihaz içi özelliklerini etkilemez."
           ]
         },
@@ -66,7 +67,7 @@ export const butcemLegal = {
           "paragraphs": [
             "Google servisleri: Google Sign-In ve Google OAuth kimlik doğrulama ve kullanıcı izinlerini yönetmek için; Google Sheets API finansal verileri e-tabloya aktarmak için; Google Drive API ilgili dosyalara drive.file yetkisi kapsamında erişmek için kullanılır. Google Gizlilik Politikası bağlantısı aşağıda yer alır.",
             "Apple servisleri: Sign in with Apple giriş için; iCloud/CloudKit isteğe bağlı eşzamanlama ve hane paylaşımı için; StoreKit ve App Store abonelikleri Premium satın alma ve doğrulama için kullanılır. Apple’ın push notification altyapısı (APNs), CloudKit değişiklik bildirimleri ve eşzamanlama için kullanılabilir. Bildirim ve eşzamanlama davranışı cihaz ve iCloud ayarlarına bağlıdır.",
-            "Yapay zekâ servisi: OpenAI, yalnızca Premium abonelerin açıkça onayladığı bulut fiş analizinde, EasyCraft Apps’in Cloudflare Workers üzerindeki sunucusu aracılığıyla fişin okunan metnini analiz etmek için kullanılır. Cloudflare bu isteği iletir ve abonelik başına kısa süreli istek sınırı uygular.",
+            "Yapay zekâ servisi: OpenAI, yalnızca Premium abonelerin açıkça onayladığı bulut fiş analizinde ve sesle eklemede, EasyCraft Apps’in Cloudflare Workers üzerindeki sunucusu aracılığıyla fişin okunan metnini veya söylenenlerin yazıya çevrilmiş hâlini analiz etmek için kullanılır. Apple konuşma tanıma servisi, sesle eklemede konuşmayı yazıya çevirmek için kullanılır. Cloudflare bu isteği iletir ve abonelik başına kısa süreli istek sınırı uygular.",
             "Bu özellikler için ayrıca Apple’ın Siri/App Intents, WidgetKit, WatchConnectivity, UserNotifications ve LocalAuthentication altyapıları kullanılır. Bütçem reklam, analiz veya izleme (tracking) SDK’sı içermez; verilerinizi satmaz, reklam amacıyla kullanmaz ve sizi başka şirketlerin uygulama veya web sitelerinde izlemez.",
             "Bu servisler kullanıldığında ilgili kimlik doğrulama, dosya, eşzamanlama veya işlem bilgileri seçtiğiniz işlev için ilgili sağlayıcı tarafından işlenebilir. Apple ve Google’ın kendi gizlilik politikaları ilgili hizmetlere ayrıca uygulanır."
           ]
@@ -110,7 +111,7 @@ export const butcemLegal = {
           "paragraphs": [
             "Bu koşullar, EasyCraft Apps tarafından sunulan Bütçem uygulamasının kullanımını düzenler. Uygulamayı hukuka uygun olarak kullanmalı, hesabınızın güvenliğini sağlamalı ve girdiğiniz verilerin doğruluğunu kontrol etmelisiniz.",
             "Bütçem kişisel bütçe takibi aracıdır; yatırım, vergi, muhasebe veya finans danışmanlığı hizmeti sunmaz. Raporlar girdiğiniz verilere dayanır.",
-            "Banka SMS’i ayrıştırma, cümleyle giriş, fiş tarama ve yapay zekâ ile fiş analizi, kategori tahmini, akıllı öneriler, bütçe uyarıları, günlük harcama hakkı ve ortak harcama borç/alacak hesapları otomatik tahminlerdir ve hatalı olabilir. Kayıtları onaylamadan önce kontrol etmek sizin sorumluluğunuzdadır. Bütçem bir banka, ödeme veya para transferi hizmeti değildir; bankalarla bağlantılı değildir ve uygulamada geçen banka ve işyeri adları sahiplerinin markalarıdır."
+            "Banka SMS’i ayrıştırma, cümleyle giriş, fiş tarama, sesle ekleme ve yapay zekâ analizi, kategori tahmini, akıllı öneriler, bütçe uyarıları, günlük harcama hakkı ve ortak harcama borç/alacak hesapları otomatik tahminlerdir ve hatalı olabilir. Kayıtları onaylamadan önce kontrol etmek sizin sorumluluğunuzdadır. Bütçem bir banka, ödeme veya para transferi hizmeti değildir; bankalarla bağlantılı değildir ve uygulamada geçen banka ve işyeri adları sahiplerinin markalarıdır."
           ]
         },
         {
@@ -196,12 +197,13 @@ export const butcemLegal = {
           ]
         },
         {
-          "title": "Receipt scanning and AI receipt analysis",
+          "title": "Receipt scanning, voice entry and AI analysis",
           "paragraphs": [
             "Receipt scanning uses the camera or a photo you pick. The receipt image is read on your device with Apple Vision and processed only in memory; it is not stored or sent anywhere. The detected total, date, merchant and category fill in the Quick Add form; nothing is added until you review and save it.",
             "If the on-device rules are unsure about the total and your device supports it, Apple Intelligence (Foundation Models) picks one of the receipt’s candidate amounts entirely on your device; no data leaves the device in this step.",
             "Cloud receipt analysis is available only to Premium subscribers, is off by default and runs only with your explicit consent, which you can withdraw at any time in Settings > Receipt Scanning. In that case only the receipt’s recognized text and candidate amounts — not the photo — are sent to EasyCraft Apps’ server on Cloudflare and from there to OpenAI (USA). Numbers longer than six digits, such as card, tax, ID and phone numbers, are masked on your device before sending. Apple’s signed subscription transaction is also sent to verify your subscription, and a short-lived request counter is kept to prevent abuse.",
             "Our server does not store or log receipt content. OpenAI does not use API data to train models; it may retain requests for up to 30 days for abuse monitoring, and response storage is disabled for these requests. The AI can only pick one of the amounts on the receipt; the result is shown to you in the form and is not saved without your approval.",
+            "Voice entry is available only to Premium subscribers and runs with the same explicit consent. Your speech is transcribed by Apple’s speech recognition service; on supported devices this happens on the device, otherwise audio may be sent to Apple and is subject to Apple’s privacy policy. Bütçem does not store the audio and does not send it to our server or to OpenAI. The transcript (with long numbers masked), your category and account names and today’s date are sent through the same server to OpenAI; the AI determines the amount, type, category, account, date and title, and the transaction is saved directly. You can delete it with the Undo option shown after saving or from the History screen.",
             "This is an international data transfer based on your explicit consent under applicable KVKK and GDPR provisions. Declining or withdrawing consent does not affect on-device receipt scanning."
           ]
         },
@@ -226,7 +228,7 @@ export const butcemLegal = {
           "paragraphs": [
             "Google services: Google Sign-In and Google OAuth are used for authentication and permissions; the Google Sheets API exports financial data to spreadsheets; the Google Drive API accesses relevant files within the drive.file scope. A link to the Google Privacy Policy is provided below.",
             "Apple services: Sign in with Apple is used for sign-in; iCloud/CloudKit for optional sync and household sharing; StoreKit and App Store subscriptions for Premium purchases and verification. Apple’s push notification infrastructure (APNs) may be used for CloudKit change notifications and synchronization. Notification and sync behavior depends on device and iCloud settings.",
-            "AI service: OpenAI is used only for cloud receipt analysis that a Premium subscriber has explicitly enabled, to analyze the receipt’s recognized text through EasyCraft Apps’ server on Cloudflare Workers. Cloudflare relays the request and applies a short-lived per-subscription request limit.",
+            "AI service: OpenAI is used only for cloud receipt analysis and voice entry that a Premium subscriber has explicitly enabled, to analyze the receipt’s recognized text or the transcript of what was said through EasyCraft Apps’ server on Cloudflare Workers. Cloudflare relays the request and applies a short-lived per-subscription request limit. Apple’s speech recognition service is used to transcribe speech for voice entry.",
             "These features also use Apple’s Siri/App Intents, WidgetKit, WatchConnectivity, UserNotifications and LocalAuthentication frameworks. Bütçem contains no advertising, analytics or tracking SDKs; it does not sell your data, use it for advertising, or track you across other companies’ apps or websites.",
             "When these services are used, relevant authentication, file, sync or transaction information may be processed by the provider for the function you choose. Apple’s and Google’s privacy policies also apply to their respective services."
           ]
@@ -270,7 +272,7 @@ export const butcemLegal = {
           "paragraphs": [
             "These terms govern use of Bütçem, provided by EasyCraft Apps. Use the app lawfully, secure your account and check the accuracy of the data you enter.",
             "Bütçem is a personal budgeting tool and does not provide investment, tax, accounting or financial advice. Reports depend on your entries.",
-            "Bank SMS parsing, sentence entry, receipt scanning and AI receipt analysis, category guesses, smart suggestions, budget alerts, daily allowance and shared expense balance calculations are automatic estimates and may be wrong. You are responsible for checking records before approving them. Bütçem is not a bank, payment or money transfer service; it is not affiliated with any bank, and bank and merchant names shown in the app are trademarks of their owners."
+            "Bank SMS parsing, sentence entry, receipt scanning, voice entry and AI analysis, category guesses, smart suggestions, budget alerts, daily allowance and shared expense balance calculations are automatic estimates and may be wrong. You are responsible for checking records before approving them. Bütçem is not a bank, payment or money transfer service; it is not affiliated with any bank, and bank and merchant names shown in the app are trademarks of their owners."
           ]
         },
         {
